@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonempty finite simple graph $G=(V,E)$ on $n=|V|$ vertices and every real $k$ with $1\\le k\\le n$, does",
+      "id": "graph-and-real-domain",
+      "lean_fragment": "  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℝ),\n    1 ≤ k → k ≤ (Fintype.card V : ℝ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathbb S^V$ be the space of real symmetric matrices indexed by $V$. Let $I$ be the identity matrix, $J$ the all-ones matrix, and $A_G$ the adjacency matrix of $G$. Write $B\\circ C$ for the entrywise product and $\\langle J,B\\rangle=\\sum_{i,j\\in V}B_{ij}$. The notation $B\\succeq C$ means that $B-C$ is positive semidefinite.",
+      "id": "matrix-notation-and-objective",
+      "lean_fragment": "let sumEntries (A : Matrix V V ℝ) : ℝ :=\n      Finset.sum Finset.univ (fun i : V => Finset.sum Finset.univ (fun j : V => A i j))\n    let symmetric (A : Matrix V V ℝ) : Prop := ∀ i j, A i j = A j i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\vartheta_k(G)=\\max\\bigl\\{\\langle J,Z\\rangle:\\ Z\\in\\mathbb S^V,\\ \\operatorname{tr}(Z)=k,\\ A_G\\circ Z=0,\\ 0\\preceq Z\\preceq I\\bigr\\}.\n$$",
+      "id": "narasimhan-manber-sdp",
+      "lean_fragment": "let narasimhanManberValues : Set ℝ :=\n      {r : ℝ | ∃ Z : Matrix V V ℝ,\n        symmetric Z ∧ Matrix.PosSemidef Z ∧ Matrix.PosSemidef (1 - Z) ∧\n        (∀ i j, G.Adj i j → Z i j = 0) ∧\n        Matrix.trace Z = k ∧\n        r = sumEntries Z}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n\\vartheta(G\\mathbin{\\square} K_k)={}&\\max_{X,Y\\in\\mathbb S^V}\\bigl(k\\langle J,X\\rangle+k(k-1)\\langle J,Y\\rangle\\bigr)\\\\\n&\\text{subject to }X-Y\\succeq 0,\\quad X+(k-1)Y\\succeq 0,\\\\\n&\\hspace{3.75em} A_G\\circ X=0,\\quad I\\circ Y=0,\\quad k\\operatorname{tr}(X)=1.\n\\end{aligned}\n$$",
+      "id": "cartesian-product-sdp",
+      "lean_fragment": "let productValues : Set ℝ :=\n      {r : ℝ | ∃ X Y : Matrix V V ℝ,\n        symmetric X ∧ symmetric Y ∧\n        Matrix.PosSemidef (X - Y) ∧ Matrix.PosSemidef (X + (k - 1) • Y) ∧\n        (∀ i j, G.Adj i j → X i j = 0) ∧\n        (∀ i, Y i i = 0) ∧\n        k * Matrix.trace X = 1 ∧\n        r = k * sumEntries X + k * (k - 1) * sumEntries Y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integer $k$, this is the Lovász theta number of the Cartesian product of $G$ with the complete graph on $k$ vertices. For nonintegral $k$, the notation denotes the optimal value of this program.",
+      "id": "cartesian-product-real-extension",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℝ),\n    1 ≤ k → k ≤ (Fintype.card V : ℝ) →\n    let sumEntries (A : Matrix V V ℝ) : ℝ :=\n      Finset.sum Finset.univ (fun i : V => Finset.sum Finset.univ (fun j : V => A i j))\n    let symmetric (A : Matrix V V ℝ) : Prop := ∀ i j, A i j = A j i\n    let productValues : Set ℝ :=\n      {r : ℝ | ∃ X Y : Matrix V V ℝ,\n        symmetric X ∧ symmetric Y ∧\n        Matrix.PosSemidef (X - Y) ∧ Matrix.PosSemidef (X + (k - 1) • Y) ∧\n        (∀ i j, G.Adj i j → X i j = 0) ∧\n        (∀ i, Y i i = 0) ∧\n        k * Matrix.trace X = 1 ∧\n        r = k * sumEntries X + k * (k - 1) * sumEntries Y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\vartheta(G\\mathbin{\\square} K_k)\\le \\vartheta_k(G)\n$$",
+      "id": "universal-bound",
+      "lean_fragment": "sSup productValues ≤ sSup narasimhanManberValues",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-34a64a4e3d36c63550b4206c65b70376f6f9bc39",
+  "reading": {
+    "en": {
+      "contribution": "The target gives explicit real symmetric matrix constraints for the two optimal values and fixes the direction of the comparison for every nonempty finite simple graph. The same semidefinite programs specify both values at integral and nonintegral parameters.",
+      "credit": "Marcel K. Carli Silva, Gabriel Coutinho, Thiago Oliveira, and Levent Tunçel asked about real parameters in the second open question of their 2026 preprint. L. Sinjorgo and R. Sotirov proposed the integer precursor. N. Gvozdenović and M. Laurent derived the integer Cartesian product semidefinite program, which the preprint extends to real parameters.",
+      "motivation": "The Cartesian product with a complete graph and the Narasimhan–Manber semidefinite program yield two theta relaxations for the maximum induced subgraph that can be colored with a given number of colors. This question asks whether the product value always gives a lower bound for the Narasimhan–Manber value throughout the closed real interval from one to the vertex count.",
+      "statement": "For every nonempty finite simple graph $G=(V,E)$ on $n=|V|$ vertices and every real $k$ with $1\\le k\\le n$, does\n$$\n\\vartheta(G\\mathbin{\\square} K_k)\\le \\vartheta_k(G)\n$$\nhold, with both values defined by the semidefinite programs below?",
+      "title": "The Cartesian-product bound for the Narasimhan–Manber theta parameter"
+    },
+    "zh": {
+      "contribution": "形式化用显式的实对称矩阵约束定义两边的最优值，并对每个非空有限简单图固定比较方向。同一对半定规划同时涵盖整数和非整数参数。",
+      "credit": "Marcel K. Carli Silva、Gabriel Coutinho、Thiago Oliveira 和 Levent Tunçel 在二〇二六年预印本的第二个开放问题中询问实参数情形。L. Sinjorgo 和 R. Sotirov 提出整数版猜想。N. Gvozdenović 和 M. Laurent 导出整数参数的笛卡尔积半定规划，预印本将该规划用于实参数。",
+      "motivation": "完全图的笛卡尔积与 Narasimhan–Manber 半定规划为给定颜色数的最大可着色诱导子图提供了两种 theta 松弛。本题询问从一到顶点数的闭实区间上，笛卡尔积参数是否始终为 Narasimhan–Manber 参数给出下界。",
+      "statement": "对每个有 $n=|V|$ 个顶点的非空有限简单图 $G=(V,E)$，以及每个满足 $1\\le k\\le n$ 的实数 $k$，是否都有\n$$\n\\vartheta(G\\mathbin{\\square} K_k)\\le \\vartheta_k(G)\n$$\n成立？两侧的值均由下述半定规划定义。",
+      "title": "Narasimhan–Manber theta 参数的笛卡尔积下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-073723-810F-CartesianProductThetaBoundForNarasimhanManberTheta",
+  "review_scope": {
+    "boundary_cases": "There is no admissible parameter for a graph with zero vertices. The guard includes both endpoints, with a single parameter for a one-vertex graph. The left program specializes to the ordinary theta program at the lower endpoint.",
+    "correspondence": {
+      "conclusion": "The Cartesian-product optimum is at most the Narasimhan–Manber optimum.",
+      "correspondence": "The nested sums give the all-entry objective. The two value sets implement the two constrained maxima through their real suprema, which are attained over nonempty compact feasible sets.",
+      "definitions": "Page four Equation Five and page five Equation Nine define the Narasimhan–Manber and Cartesian-product values. Matrix symmetry, coordinate zeros, exact trace and both positive semidefinite conditions are preserved.",
+      "hypotheses": "The graph is a nonempty finite simple graph. The real parameter lies between one and the number of vertices, with both endpoints included.",
+      "reviewer": "site-review-QbN2KvdRroBoT0k5erFzmTocQsImDvSC5Z-CeUEb8eg",
+      "scope": "The universal inequality is the displayed clause of the second question. The separate conditional equality clause asks for equality when the Narasimhan–Manber value equals the parameter times ordinary Lovász theta.",
+      "source_statement": "Page seventeen, Section Seven, open question two, displays the universal Cartesian-product inequality and asks whether it holds for all graphs and all real parameters from one to the vertex count."
+    },
+    "dependencies": "Only Mathlib is imported. The correspondence uses finite real matrix trace, sums, adjacency, semidefinite order and attainment of the two optima. No external solution declaration is used.",
+    "domains": "Graphs have finite vertex sets, matrices are real symmetric and indexed by the graph, and the parameter runs over the closed real interval given by the vertex count.",
+    "nonvacuity": "Both feasible sets contain scaled identity witnesses, with the second matrix zero in the product program. The fixed-trace positive semidefinite constraints bound the matrix entries and the closed feasible sets are compact.",
+    "preparer": "site-publication-34a64a4e3d36c63550b4206c65b70376f6f9bc39",
+    "reviewer": "site-review-QbN2KvdRroBoT0k5erFzmTocQsImDvSC5Z-CeUEb8eg",
+    "source_sha256": "62f103431c56d146526491f513e3b91c9a416927bf39cb98ad490051e3e7cbf8",
+    "target_digest": "af63e091c55ec17dbd791769214d2f118c0bedb7c897f5cd8c001d8f37cb483d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcel K. Carli Silva",
+      "Gabriel Coutinho",
+      "Thiago Oliveira",
+      "Levent Tunçel"
+    ],
+    "locator": "Section Seven, Open questions, item two, the displayed inequality together with the final question about the real interval, page seventeen.",
+    "path": "README.md",
+    "prior_credit": "L. Sinjorgo and R. Sotirov posed the integer version in Conjecture One of their paper on the generalized theta number and related problems for highly symmetric graphs. Carli Silva, Coutinho, Oliveira, and Tunçel ask about the full real interval using the two semidefinite programs. The product program was derived for integer parameters by N. Gvozdenović and M. Laurent.",
+    "revision": "34a64a4e3d36c63550b4206c65b70376f6f9bc39",
+    "sha256": "62f103431c56d146526491f513e3b91c9a416927bf39cb98ad490051e3e7cbf8"
+  },
+  "source_digest": "62f103431c56d146526491f513e3b91c9a416927bf39cb98ad490051e3e7cbf8",
+  "sources": {
+    "README.md": {
+      "sha256": "62f103431c56d146526491f513e3b91c9a416927bf39cb98ad490051e3e7cbf8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℝ),\n    1 ≤ k → k ≤ (Fintype.card V : ℝ) →\n    let sumEntries (A : Matrix V V ℝ) : ℝ :=\n      Finset.sum Finset.univ (fun i : V => Finset.sum Finset.univ (fun j : V => A i j))\n    let symmetric (A : Matrix V V ℝ) : Prop := ∀ i j, A i j = A j i\n    let productValues : Set ℝ :=\n      {r : ℝ | ∃ X Y : Matrix V V ℝ,\n        symmetric X ∧ symmetric Y ∧\n        Matrix.PosSemidef (X - Y) ∧ Matrix.PosSemidef (X + (k - 1) • Y) ∧\n        (∀ i j, G.Adj i j → X i j = 0) ∧\n        (∀ i, Y i i = 0) ∧\n        k * Matrix.trace X = 1 ∧\n        r = k * sumEntries X + k * (k - 1) * sumEntries Y}\n    let narasimhanManberValues : Set ℝ :=\n      {r : ℝ | ∃ Z : Matrix V V ℝ,\n        symmetric Z ∧ Matrix.PosSemidef Z ∧ Matrix.PosSemidef (1 - Z) ∧\n        (∀ i j, G.Adj i j → Z i j = 0) ∧\n        Matrix.trace Z = k ∧\n        r = sumEntries Z}\n    sSup productValues ≤ sSup narasimhanManberValues\n",
+    "state": "preparing",
+    "target_digest": "af63e091c55ec17dbd791769214d2f118c0bedb7c897f5cd8c001d8f37cb483d"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bounds include both endpoints and coincide for a one-vertex graph. Zero vertices cannot satisfy both bounds.",
+      "clause": "graph-and-real-domain",
+      "conclusion": "Within those guards the assertion compares the Cartesian-product and Narasimhan–Manber objective value suprema.",
+      "definitions": "The finite cardinality is the graph order, and a simple graph supplies symmetric adjacency with no loops.",
+      "dependencies": "The vertex domain and its cardinality use Mathlib finite types and simple graphs. No transitivity or algebraic symmetry hypothesis is present.",
+      "hypotheses": "The two guards give the lower and upper bounds on the real parameter. A finite vertex type admits decidable equality and can represent every finite simple graph up to relabeling.",
+      "nonvacuity": "A one-vertex graph with parameter one instantiates the antecedent. The two feasible programs also admit scaled identity witnesses for any permitted graph and parameter.",
+      "quantifiers": "The target ranges over all finite vertex types, every simple graph on that type, and each real parameter in the closed interval from one to the vertex count.",
+      "scope_and_credit": "The closed real interval and universal graph scope are explicit in the four preprint authors’ final question in item two. Sinjorgo and Sotirov supplied the integer precursor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal entries contribute to the objective. An off-diagonal symmetric pair contributes at each of its two ordered positions.",
+      "clause": "matrix-notation-and-objective",
+      "conclusion": "Edge zero and diagonal zero constraints can be expressed by coordinate equalities. Positive semidefinite dominance is positivity of the corresponding matrix difference.",
+      "definitions": "The local symmetry predicate equates an entry with its transpose. The inner product against the all-ones matrix is the sum of all entries, as expressed by the two finite sums.",
+      "dependencies": "Real matrices, matrix identity, finite sums, trace and positive semidefiniteness are provided by Mathlib.",
+      "hypotheses": "Adjacency entries are one on edges and zero elsewhere. Entrywise multiplication by the identity selects the diagonal.",
+      "nonvacuity": "The scalar identity matrices used for feasibility are symmetric and obey edge zero because simple graphs have no loops.",
+      "quantifiers": "All matrices in the programs have both axes indexed by the same finite vertex set, and the two sums range over all ordered pairs of vertices.",
+      "scope_and_credit": "These are the preprint’s background conventions on pages three and four. The Lean auxiliaries encode the same operations in coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter one the right program recovers ordinary Lovász theta. At the upper endpoint the identity is feasible and exhausts the trace of a positive semidefinite contraction.",
+      "clause": "narasimhan-manber-sdp",
+      "conclusion": "The right-hand value is the supremum of all feasible objective scores, which equals the displayed attained maximum.",
+      "definitions": "The trace inner product against the identity is the trace. The objective is the trace inner product against the all-ones matrix, implemented as the sum of all entries.",
+      "dependencies": "The definition uses only real finite matrices, exact trace, semidefinite constraints and adjacency. The feasible set is compact and the entry sum is continuous.",
+      "hypotheses": "Z and identity minus Z are positive semidefinite. Its trace equals the parameter exactly and its entry at each graph edge vanishes.",
+      "nonvacuity": "The identity scaled by the parameter divided by the vertex count is feasible throughout the closed interval. Positive-semidefinite matrices with fixed trace are bounded and the constraints are closed.",
+      "quantifiers": "For each permitted graph and parameter, the right objective value set ranges over all real symmetric matrices Z satisfying the displayed constraints.",
+      "scope_and_credit": "Equation Five on page four defines the Narasimhan–Manber value and the ensuing paragraph adopts it throughout the stated real interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter one the Y contribution drops out and the second positive semidefinite condition is on X. The trace scaling remains valid at both endpoints.",
+      "clause": "cartesian-product-sdp",
+      "conclusion": "The supremum of these feasible scores is the attained maximum of the Cartesian-product semidefinite program.",
+      "definitions": "The score weights the all-entry sum of X by the parameter and that of Y by the parameter times the parameter minus one.",
+      "dependencies": "X is a nonnegative linear combination of the two positive semidefinite pencils after dividing by the positive parameter. Both X and X minus Y are positive semidefinite with fixed trace, bounding X and Y. The feasible set is closed.",
+      "hypotheses": "The two positive semidefinite matrices are X minus Y and X plus the parameter minus one times Y. X vanishes on edges, Y has zero diagonal, and the parameter times the trace of X equals one.",
+      "nonvacuity": "Take Y to be zero and X to be the identity divided by the product of the vertex count and the parameter. Both positive semidefinite constraints and the trace requirement are satisfied.",
+      "quantifiers": "For each graph and real parameter allowed by the outer guards, the left objective value set ranges over all feasible pairs of real symmetric matrices X and Y.",
+      "scope_and_credit": "Equation Nine and the following paragraph on page five give this program. The preprint credits the integer formulation to Gvozdenović and Laurent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are integers for each fixed order. Interior nonintegral values are included by the real parameter binder.",
+      "clause": "cartesian-product-real-extension",
+      "conclusion": "The same objective value set and supremum therefore represent the stated real extension without changing the graph being quantified over.",
+      "definitions": "At positive integers the left value is ordinary Lovász theta of the Cartesian product with a complete graph. At nonintegers the program itself defines the notation.",
+      "dependencies": "The equivalent matrix program in Equation Nine contains only scalar operations in the parameter, so no complete graph indexed by a noninteger is needed in Lean.",
+      "hypotheses": "The left program retains its two semidefinite constraints, zero entries and exact trace scaling at every parameter value.",
+      "nonvacuity": "Graphs with at least two vertices admit nonintegral parameters in the interval, and the scaled identity witness gives a feasible left pair at every such parameter.",
+      "quantifiers": "The same real parameter ranges through the entire closed interval. The existential witnesses in the left program are real matrices for every parameter value.",
+      "scope_and_credit": "The preprint’s authors explicitly adopt the real extension on page five and ask about it on page seventeen. The integer graph interpretation is credited to its earlier source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison is meaningful at each included endpoint. The domain guard excludes the empty type because its vertex count is zero.",
+      "clause": "universal-bound",
+      "conclusion": "The Lean weak inequality puts the Cartesian-product value on the left and the Narasimhan–Manber value on the right, as displayed on page seventeen.",
+      "definitions": "The left term is the product program’s optimum and the right term is the Narasimhan–Manber program’s optimum. Both real suprema are maxima by feasibility, compactness and continuity.",
+      "dependencies": "This statement uses the two preceding programs and standard real order. Theorem Five establishes the comparison on a restricted homogeneous class and is background here.",
+      "hypotheses": "The graph is finite and simple and the real parameter belongs to the specified interval. No equality premise appears in the universal inequality clause.",
+      "nonvacuity": "Scaled identity witnesses give finite objective values in both programs. Bounded feasibility and existence of maxima rule out reliance on a default value of the real supremum.",
+      "quantifiers": "The comparison is asserted for each admissible graph and real parameter. Each side has already optimized over all its own feasible matrices.",
+      "scope_and_credit": "The four preprint authors pose the real-parameter comparison in item two, extending the integer conjecture of Sinjorgo and Sotirov. The separately stated conditional equality has its own premise.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb1abcdb57fd9cb6e0f77ec86c8ea5527143a0f4564cb958dc9175cf02e8a111",
+  "repository": "lean4human/L4H-20261211-073723-810F-CartesianProductThetaBoundForNarasimhanManberTheta",
+  "reviewer_operation": "site-review-QbN2KvdRroBoT0k5erFzmTocQsImDvSC5Z-CeUEb8eg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The English frozen manuscript states the universal inequality of Section Seven item two, page seventeen. The same revision presents that clause in both languages. Its definitions follow Equations Five and Nine and include the full closed real interval. Every formula, feasible matrix restriction and inequality direction has a corresponding Lean fragment. The two real suprema agree with the source maxima because both feasible sets are nonempty, closed and bounded and the objectives are continuous. The conditional equality is another explicit clause of item two with an additional premise and is outside the registered inequality.",
+  "source_digest": "62f103431c56d146526491f513e3b91c9a416927bf39cb98ad490051e3e7cbf8",
+  "target_id": "proposition"
+}
