@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-073723-810F-CartesianProductThetaBoundForNarasimhanManberTheta",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonempty finite simple graph $G=(V,E)$ on $n=|V|$ vertices and every real $k$ with $1\\le k\\le n$, does\n$$\n\\vartheta(G\\mathbin{\\square} K_k)\\le \\vartheta_k(G)\n$$\nhold, with both values defined by the semidefinite programs below?",
+          "title": "The Cartesian-product bound for the Narasimhan–Manber theta parameter",
+          "value": "A resolution would determine whether the Cartesian-product theta relaxation always gives a lower bound on the Narasimhan–Manber value for the whole real parameter interval and all finite simple graphs."
+        },
+        "zh": {
+          "statement": "对每个有 $n=|V|$ 个顶点的非空有限简单图 $G=(V,E)$，以及每个满足 $1\\le k\\le n$ 的实数 $k$，是否都有\n$$\n\\vartheta(G\\mathbin{\\square} K_k)\\le \\vartheta_k(G)\n$$\n成立？两侧的值均由下述半定规划定义。",
+          "title": "Narasimhan–Manber theta 参数的笛卡尔积下界",
+          "value": "这一问题要求确定对任意有限简单图，在整个实参数区间上，笛卡尔积的 theta 松弛是否始终给出 Narasimhan–Manber 参数的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcel K. Carli Silva",
+          "Gabriel Coutinho",
+          "Thiago Oliveira",
+          "Levent Tunçel"
+        ],
+        "locator": "Section Seven, Open questions, item two, the displayed inequality together with the final question about the real interval, page seventeen.",
+        "path": "README.md",
+        "prior_credit": "L. Sinjorgo and R. Sotirov posed the integer version in Conjecture One of their paper on the generalized theta number and related problems for highly symmetric graphs. Carli Silva, Coutinho, Oliveira, and Tunçel ask about the full real interval using the two semidefinite programs. The product program was derived for integer parameters by N. Gvozdenović and M. Laurent.",
+        "revision": "34a64a4e3d36c63550b4206c65b70376f6f9bc39",
+        "sha256": "62f103431c56d146526491f513e3b91c9a416927bf39cb98ad490051e3e7cbf8"
+      },
+      "state": "preparing",
+      "target_digest": "af63e091c55ec17dbd791769214d2f118c0bedb7c897f5cd8c001d8f37cb483d"
+    }
+  }
 }
