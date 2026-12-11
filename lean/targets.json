@@ -24,6 +24,30 @@
           "value": "这一问题要求确定对任意有限简单图，在整个实参数区间上，笛卡尔积的 theta 松弛是否始终给出 Narasimhan–Manber 参数的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "There is no admissible parameter for a graph with zero vertices. The guard includes both endpoints, with a single parameter for a one-vertex graph. The left program specializes to the ordinary theta program at the lower endpoint.",
+        "correspondence": {
+          "conclusion": "The Cartesian-product optimum is at most the Narasimhan–Manber optimum.",
+          "correspondence": "The nested sums give the all-entry objective. The two value sets implement the two constrained maxima through their real suprema, which are attained over nonempty compact feasible sets.",
+          "definitions": "Page four Equation Five and page five Equation Nine define the Narasimhan–Manber and Cartesian-product values. Matrix symmetry, coordinate zeros, exact trace and both positive semidefinite conditions are preserved.",
+          "hypotheses": "The graph is a nonempty finite simple graph. The real parameter lies between one and the number of vertices, with both endpoints included.",
+          "reviewer": "site-review-QbN2KvdRroBoT0k5erFzmTocQsImDvSC5Z-CeUEb8eg",
+          "scope": "The universal inequality is the displayed clause of the second question. The separate conditional equality clause asks for equality when the Narasimhan–Manber value equals the parameter times ordinary Lovász theta.",
+          "source_statement": "Page seventeen, Section Seven, open question two, displays the universal Cartesian-product inequality and asks whether it holds for all graphs and all real parameters from one to the vertex count."
+        },
+        "dependencies": "Only Mathlib is imported. The correspondence uses finite real matrix trace, sums, adjacency, semidefinite order and attainment of the two optima. No external solution declaration is used.",
+        "domains": "Graphs have finite vertex sets, matrices are real symmetric and indexed by the graph, and the parameter runs over the closed real interval given by the vertex count.",
+        "evidence": {
+          "audit_sha256": "9860559d7ebc3a5ecce4e95d4766c9b1ea0b02c21f4844642e94d2b01d0dfc00",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb1abcdb57fd9cb6e0f77ec86c8ea5527143a0f4564cb958dc9175cf02e8a111"
+        },
+        "nonvacuity": "Both feasible sets contain scaled identity witnesses, with the second matrix zero in the product program. The fixed-trace positive semidefinite constraints bound the matrix entries and the closed feasible sets are compact.",
+        "preparer": "site-publication-34a64a4e3d36c63550b4206c65b70376f6f9bc39",
+        "reviewer": "site-review-QbN2KvdRroBoT0k5erFzmTocQsImDvSC5Z-CeUEb8eg",
+        "source_sha256": "62f103431c56d146526491f513e3b91c9a416927bf39cb98ad490051e3e7cbf8",
+        "target_digest": "af63e091c55ec17dbd791769214d2f118c0bedb7c897f5cd8c001d8f37cb483d"
+      },
       "source": {
         "authors": [
           "Marcel K. Carli Silva",
@@ -37,7 +61,7 @@
         "revision": "34a64a4e3d36c63550b4206c65b70376f6f9bc39",
         "sha256": "62f103431c56d146526491f513e3b91c9a416927bf39cb98ad490051e3e7cbf8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "af63e091c55ec17dbd791769214d2f118c0bedb7c897f5cd8c001d8f37cb483d"
     }
   }
